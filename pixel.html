@@ -1,0 +1,52 @@
+<meta charset="UTF-8" />
+<title>Pixel Pinball</title>
+<link rel="stylesheet" href="style.css" />
+
+  <div id="controlPanel">
+      <div class="autocomplete-wrap">
+          <input type="text" id="nameInput" placeholder="이름 검색, 입력" autocomplete="off"/>
+          <ul id="autocompleteList" class="autocomplete-list"></ul>
+      </div>
+
+      <div class="row">
+        <label for="inputVal">수량</label>
+        <input id="inputVal" type="number" value="1" min="1">
+          <button type="button" class="btn-secondary small" onclick="generateBall()">생성</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-reset" onclick="reset()">초기화</button>
+        <button type="button" class="btn-mix" onclick="randomSort()">섞기</button>
+      </div>
+      <button id="allCreateBtn"  onclick="allCreaterGen()">모든 사람 생성</button>
+      <button id="dropBtn" class="btn-primary" onclick="dropBall()">공 떨어뜨리기</button>
+  </div>
+
+  <div id="countPanelWrap">
+    <div class="count-title">남은 공</div>
+    <div id="countPanel"></div>
+  </div>
+
+  <div id="winnerBox" class="winner hidden">
+    <div class="winner-inner">
+      <span style="font-weight: 900;">🎉 당첨자</span>
+      <div id="winnerName"></div>
+      <button type="button" class="reset" onclick="reset()">확인</button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  
+  <div id="minimapWrapper">
+    <canvas id="minimap"></canvas>
+    <div id="minimapViewport"></div>
+  </div>
+
+
+  <div id="area">
+    <canvas id="world"></canvas>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="pixel.js"></script>
